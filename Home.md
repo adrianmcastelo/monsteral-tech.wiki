@@ -3,8 +3,8 @@
 ## Miembros
 * Adrián Delfín Mella Castelo, CEO y CXO
 * Daniel Olañeta Fariña, CDO
-* Jacobo Fiaño Rodríguez, COO
-* Xaquín Pérez Bermo, CTO
+* Jacobo Fiaño Rodríguez, CTO
+* Xaquín Pérez Bermo, COO
 
 ## Proyecto
 Este proyecto busca crear una aplicación para el seguimiento de los distintos productos de las aplicaciones de segunda mano. Su principal atractivo es el uso de blockchain, con esta tecnología se podrá registrar de manera inequívoca las transacciones realizadas en cada producto por los usuarios. Se plantea la comunicación por APIs con otras aplicaciones populares de compra-venta.
@@ -14,7 +14,7 @@ Este proyecto busca crear una aplicación para el seguimiento de los distintos p
 * Blockchain (Jacobo)
 * CRUD de productos (Xaquín)
 * CRUD de usuarios y sistema de reputación (Xaquín)
-* API paracomuncarse con externos (Daniel)
+* API para comunicarse con externos (Daniel)
 * Interfaz de usuario (Adrián)
 
 ### No críticas
