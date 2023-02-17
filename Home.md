@@ -12,11 +12,11 @@ Este proyecto busca crear una aplicación para el seguimiento de los distintos p
 ## Tareas
 ### Críticas
 * Blockchain (Jacobo)
-* CRUD de prductos ()
-* CRUD de usuarios y sistema de reputación ()
-* API paracomuncarse con externos ()
+* CRUD de productos (Xaquín)
+* CRUD de usuarios y sistema de reputación (Xaquín)
+* API paracomuncarse con externos (Daniel)
 * Interfaz de usuario (Adrián)
 
 ### No críticas
 * UX (Adrián)
-* Interacción con aplicaciones externas ()
+* Interacción con aplicaciones externas (Daniel)
