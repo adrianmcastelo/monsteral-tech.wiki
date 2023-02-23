@@ -7,6 +7,7 @@ Las principales funcionalidades que ofrecerá la aplicación serán el seguimien
 ### CARFAX
 CarFax es una aplicación que muestra el historial de un vehículo, sus anteriores dueños, sus accidentes, paso por taller, etc. Permite hacer el seguimiento de un vehículo en concreto introduciendo su número de bastidor. Para obtener toda esta información es necesario realizar un pago.
 ![image](https://user-images.githubusercontent.com/72299953/220976421-26e28591-589d-45d9-b0a9-4a0e28548ef5.png)
+
 Esta captura de pantalla es un ejemplo de un informe.
 
 Las limitaciones de esta aplicación es que solo se puede realizar el seguimiento de vehículos.
@@ -14,6 +15,8 @@ Una ventaja que presenta nuestra aplicación respecto a esta es el uso de blockc
 
 
 ### Wallapop
+Wallapop es una conocida aplicación de compra-venta, desde vehículos hasta cualquier cosa que tengamos por casa que se 
+
 
 ### MilAnuncios
 
