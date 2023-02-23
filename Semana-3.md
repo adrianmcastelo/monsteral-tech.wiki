@@ -14,11 +14,17 @@ Las limitaciones de esta aplicación es que solo se puede realizar el seguimient
 Una ventaja que presenta nuestra aplicación respecto a esta es el uso de blockchain para aportar un mayor nivel de seguridad.
 
 
-### Wallapop
-Wallapop es una conocida aplicación de compra-venta, desde vehículos hasta cualquier cosa que tengamos por casa que se 
+### Wallapop y MilAnuncios
+Wallapop y MilAnuncios son dos conocidas aplicaciones de compra-venta, desde vehículos hasta cualquier cosa que tengamos por casa. 
+En ellas puedes crearte un perfil y realizar búsquedas según un gran número de filtros.
 
+![image](https://user-images.githubusercontent.com/72299953/220982322-514d86ff-ac06-4ec5-a508-816fbcc975b4.png)
 
-### MilAnuncios
+Perfil de Wallapop
+
+![image](https://user-images.githubusercontent.com/72299953/220982156-8a5a1550-46af-4282-90db-6f08a62a069f.png)
+
+Búsqueda en MilAnuncios
 
 
 ## Arquitectura de comunicaciones
