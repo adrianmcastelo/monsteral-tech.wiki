@@ -35,9 +35,9 @@ Este fragmento mostrará los productos destacados de la aplicación así como ta
 
 ![Diagrama sin título drawio(1)](https://user-images.githubusercontent.com/43583094/228880499-ebcd9da8-0d40-42aa-9b14-b873181f98e0.png)
 
-**RecicleView**: Encargada de cargar los productos principales. Un puntos a destacar de este componente es que, tal como está ahora mismo, tendría que cargar todos los productos a la vez, ya que como está envuelto en un NestedScrollView el wrap_content necesita la altura para completar el **recycleview**, cada vez que abramos el fragmento. Esto puede resultar en un mal rendimiento si tenemos muchos productos.
+**RecicleView**: Encargada de cargar los productos principales.Un puntos a destacar de este componente es que tal como está ahora mismo tendría que cargar todos los productos a la vez, ya que como está envuelto en un NestedScrollView el wrap_content necesita la altura para completar el **recycleview**, cada vez que abramos el fragmento. Esto puede resultar en un mal rendimiento si tenemos muchos productos.
 
-Cada uno de estos productos es clickable. Al pulsar en cualquiera de estos fragmentos nos conducirá a una actividad nueva denominada ProductDetail, la cual, como su propio nombre indica, será la encargada de mostrarnos el detalle del producto seleccionado. Cabe destacar que activity entraria en pausa y se añadiría a la lista back stack.
+Cada uno de estos productos que cargamos en esta “vista” es clickable. Al pulsar en cualquiera de estos fragmentos nos conducirá a una actividad nueva denominada ProductDetail, la cual, como su propio nombre indica, será la encargada de mostrarnos el detalle del producto seleccionado. Cabe destacar que activity entraria en pausa y se añadiría a la lista back stack.
 
 **Filtros**: Los filtros no son nada más que botones que al pulsarlos se aplica un filtro por categoría a todos los productos.
 
@@ -54,6 +54,12 @@ Por otro lado las transacciones son una lista de cardView que lo que tienen son 
 
 # Favorites
 
-Fragmento encargado de mostrar una lista con los articulos favoritos del usuario. Muestra información de cada objeto como el nombre del objeto y su propietario.
+Fragmento encargado de mostrar una lista con los articulos favoritos del usuario. Muestra información de cada objeto como el nombre del objeto y su propietario. Para la lista usara un recyvleView, el cual esta explicado anteriormente.
+
+![FavoritesScreen](https://user-images.githubusercontent.com/36851786/228933028-80bc1276-b814-47a4-b9bb-7b0198d58dbd.PNG)
+
+El diagrama quedaría de la siguiente forma:
+
+![Favorites drawio](https://user-images.githubusercontent.com/36851786/228935791-e2a8a0f6-4189-4137-91cb-7209d6fd0e72.png)
 
 
