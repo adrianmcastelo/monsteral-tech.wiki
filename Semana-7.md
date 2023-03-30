@@ -2,15 +2,16 @@
 # Activity
 Principal actividad de la aplicación, será la encargada de cargar las principales vistas (fragmentos que después detallaremos) mediante un bottomNavigationView.
 
-En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Profile. Cada uno de estos botones lanzará un proceso que provocará que el Frame_layout se reemplace por el fragmento que más nos interese en cada momento. A continuación pasaremos a explicar cada una de estas pantallas con más detenimiento. Antes de nada conviene decir que al pulsar cada uno de estos botones provocará que el fragmento previo se destruya, “impidiendo” volver al usuario a él.
-
 ![Diagrama sin título drawio](https://user-images.githubusercontent.com/43583094/228878093-cbebf5c6-7b4d-496a-bb51-8b4dbb53d172.png)
 
+En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Profile. Cada uno de estos botones lanzará un proceso que provocará que el Frame_layout se reemplace por el fragmento que más nos interese en cada momento. A continuación pasaremos a explicar cada una de estas pantallas con más detenimiento. Antes de nada conviene decir que al pulsar cada uno de estos botones provocará que el fragmento previo se destruya, “impidiendo” volver al usuario a él.
 
+![Diagrama sin título drawio(4)](https://user-images.githubusercontent.com/43583094/228880331-57c60f17-9c1a-4df6-af81-9a1ebad40506.png)
 
 # Home
 Este fragmento mostrará los productos destacados de la aplicación así como también se ocupará de filtrarlos. En él podemos distinguir tres tipos de componentes distintos.
 
+![Diagrama sin título drawio(1)](https://user-images.githubusercontent.com/43583094/228880499-ebcd9da8-0d40-42aa-9b14-b873181f98e0.png)
 
 **RecicleView**: Encargada de cargar los productos principales.Un puntos a destacar de este componente es que tal como está ahora mismo tendría que cargar todos los productos a la vez, ya que como está envuelto en un NestedScrollView el wrap_content necesita la altura para completar el **recycleview**, cada vez que abramos el fragmento. Esto puede resultar en un mal rendimiento si tenemos muchos productos.
 
@@ -22,9 +23,11 @@ Cada uno de estos productos que cargamos en esta “vista” es clickable. Al pu
  # Profile
 Fragmento encargado de mostrar información básica del usuario así como de mostrar que transacciones hizo (comprar, vender, devolver …) así como los productos que tiene (productos que haya registrado el manualmente o adquirido a través de la página)
 
+![Diagrama sin título drawio(2)](https://user-images.githubusercontent.com/43583094/228880632-a26a8df9-9956-4ebc-b88e-2600e17f976d.png)
 
 Como podemos ver en las imagenes esta pantalla se divide en tres fragmento, un primer fragmento donde mostramos información relevante del usuario registrado, otra parte donde podemos ver los productos o las transacciones. Pulsar cualquiera de los botones provocará que se cargue cualquiera de los fragmentos correspondientes, en este caso concreto al pulsar products cargaremos el fragmento fragment_profile_products, en su interior vemos, al igual que en la pantalla principal, un recycleView que cargar todos los producto, de igual forma veremos que al pulsar cualquier producto lanzaremos la actividad ProductDetail. Activity mientras tanto quedaría en estado de pausa y sería añadida a la pila “back stack”.
 
 Por otro lado las transacciones son una lista de cardView que lo que tienen son textos con enlaces clickables, de momento solo al pulsar ObjetoX te llevará a la vista detalle siguiendo los pasos descritos anteriormente.
+![Diagrama sin título drawio(3)](https://user-images.githubusercontent.com/43583094/228880699-9372062d-9a74-481f-b8bf-ca510c0dddc6.png)
 
 
