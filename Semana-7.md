@@ -4,6 +4,7 @@ Principal actividad de la aplicación, será la encargada de cargar las principa
 
 En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Profile. Cada uno de estos botones lanzará un proceso que provocará que el Frame_layout se reemplace por el fragmento que más nos interese en cada momento. A continuación pasaremos a explicar cada una de estas pantallas con más detenimiento. Antes de nada conviene decir que al pulsar cada uno de estos botones provocará que el fragmento previo se destruya, “impidiendo” volver al usuario a él.
 
+![Diagrama sin título drawio](https://user-images.githubusercontent.com/43583094/228878093-cbebf5c6-7b4d-496a-bb51-8b4dbb53d172.png)
 
 
 
