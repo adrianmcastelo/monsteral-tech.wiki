@@ -1,6 +1,28 @@
 # LoginActivity
+Actividad relacionada con el login en la aplicación. Esta compuesta por diferentes campos de texto y un botón. Este botón detectara si tienes o no una cuenta y según esto te llevara a la actividad de registro o a la actividad del menú principal (Activity).
+
+![LoginScreen](https://user-images.githubusercontent.com/36851786/228916067-79f749f9-f256-4462-8aee-6a4d98841f6f.PNG)
+
+El diagrama quedaría asi:
+
+
+![Login drawio](https://user-images.githubusercontent.com/36851786/228917170-4e7b72ed-43f1-4716-b7f0-c615882410d1.png)
+
+
+# RegisterActivity
+La actividad de registro tendrá los diferentes campos necesarios para crear el usuario, y un botón de registro y otro para cancelar. El primer botón nos llevara a la actividad llamada Activity (Menu principal), y el segundo a la actividad Login_Activity.
+
+![RegisterScreen](https://user-images.githubusercontent.com/36851786/228917620-458d975b-f78f-4264-aee2-a6541b86920b.PNG)
+
+El diagrama quedaría asi:
+
+
+![Register drawio](https://user-images.githubusercontent.com/36851786/228918587-ff9fc4c0-b4e9-4440-bb75-9175e7de8d52.png)
+
+
 # Activity
 Principal actividad de la aplicación, será la encargada de cargar las principales vistas (fragmentos que después detallaremos) mediante un bottomNavigationView.
+
 
 ![Diagrama sin título drawio](https://user-images.githubusercontent.com/43583094/228878093-cbebf5c6-7b4d-496a-bb51-8b4dbb53d172.png)
 
@@ -29,5 +51,9 @@ Como podemos ver en las imagenes esta pantalla se divide en tres fragmento, un p
 
 Por otro lado las transacciones son una lista de cardView que lo que tienen son textos con enlaces clickables, de momento solo al pulsar ObjetoX te llevará a la vista detalle siguiendo los pasos descritos anteriormente.
 ![Diagrama sin título drawio(3)](https://user-images.githubusercontent.com/43583094/228880699-9372062d-9a74-481f-b8bf-ca510c0dddc6.png)
+
+# Favorites
+
+Fragmento encargado de mostrar una lista con los articulos favoritos del usuario. Muestra información de cada objeto como el nombre del objeto y su propietario.
 
 
