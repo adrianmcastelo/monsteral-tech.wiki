@@ -1,0 +1,31 @@
+# LoginActivity
+# Activity
+Principal actividad de la aplicación, será la encargada de cargar las principales vistas (fragmentos que después detallaremos) mediante un bottomNavigationView.
+
+
+
+En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Profile. Cada uno de estos botones lanzará un proceso que provocará que el Frame_layout se reemplace por el fragmento que más nos interese en cada momento. A continuación pasaremos a explicar cada una de estas pantallas con más detenimiento. Antes de nada conviene decir que al pulsar cada uno de estos botones provocará que el fragmento previo se destruya, “impidiendo” volver al usuario a él.
+
+
+
+
+# Home
+Este fragmento mostrará los productos destacados de la aplicación así como también se ocupará de filtrarlos. En él podemos distinguir tres tipos de componentes distintos.
+
+
+**RecicleView**: Encargada de cargar los productos principales.Un puntos a destacar de este componente es que tal como está ahora mismo tendría que cargar todos los productos a la vez, ya que como está envuelto en un NestedScrollView el wrap_content necesita la altura para completar el **recycleview**, cada vez que abramos el fragmento. Esto puede resultar en un mal rendimiento si tenemos muchos productos.
+
+Cada uno de estos productos que cargamos en esta “vista” es clickable. Al pulsar en cualquiera de estos fragmentos nos conducirá a una actividad nueva denominada ProductDetail, la cual, como su propio nombre indica, será la encargada de mostrarnos el detalle del producto seleccionado. Cabe destacar que activity entraria en pausa y se añadiría a la lista back stack.
+
+**Filtros**: Los filtros no son nada más que botones que al pulsarlos se aplica un filtro por categoría a todos los productos.
+
+**SearchView**: Barra de búsqueda, por el momento lo que hace es que al teclear una letra filtrará los productos que se cargan en el recycleView, la clave por la cual filtramos en estos momentos es por el nombre del producto, aunque en un futuro pueda ser interesante ampliar este filtro.
+ # Profile
+Fragmento encargado de mostrar información básica del usuario así como de mostrar que transacciones hizo (comprar, vender, devolver …) así como los productos que tiene (productos que haya registrado el manualmente o adquirido a través de la página)
+
+
+Como podemos ver en las imagenes esta pantalla se divide en tres fragmento, un primer fragmento donde mostramos información relevante del usuario registrado, otra parte donde podemos ver los productos o las transacciones. Pulsar cualquiera de los botones provocará que se cargue cualquiera de los fragmentos correspondientes, en este caso concreto al pulsar products cargaremos el fragmento fragment_profile_products, en su interior vemos, al igual que en la pantalla principal, un recycleView que cargar todos los producto, de igual forma veremos que al pulsar cualquier producto lanzaremos la actividad ProductDetail. Activity mientras tanto quedaría en estado de pausa y sería añadida a la pila “back stack”.
+
+Por otro lado las transacciones son una lista de cardView que lo que tienen son textos con enlaces clickables, de momento solo al pulsar ObjetoX te llevará a la vista detalle siguiendo los pasos descritos anteriormente.
+
+
