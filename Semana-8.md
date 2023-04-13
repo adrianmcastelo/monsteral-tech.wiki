@@ -17,7 +17,7 @@ Fragmento de productos específicos: Si en la pantalla anterior mostraremos los 
 ### Login activity
 Se ha añadido un botón de registro pasando así a tener dos botones, uno para hacer login y otro para registrarse. Con esto se controla el flujo hacia la pantalla de registro ya que antes no estaba implementado.
 
-#ActionBar
+### ActionBar
 Se ha añadido una actionbar a todas las pantallas (una vez ya has iniciado sesión en la aplicación) puesto que es indispensable para que los principales dispositivos móviles que copan el mercado puedan navegar libremente por nuestra pantalla.
 
 En concreto hemos añadido un buscador cuando estamos en la página principal (home) sustituyendo al navegador que teníamos hasta este momento, con el fin de liberar espacio y mostrarle la máxima información posible al usuario.
