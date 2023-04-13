@@ -20,3 +20,5 @@ Se ha añadido una actionbar a todas las pantallas (una vez ya has iniciado sesi
 En concreto hemos añadido un buscador cuando estamos en la página principal (home) sustituyendo al navegador que teníamos hasta este momento, con el fin de liberar espacio y mostrarle la máxima información posible al usuario.
 
 También en las actividades hijas como puede ser ProductDetail se ha añadido una flecha para atrás para, como comentábamos previamente, que todos los dispositivos puedan volver a la página en la que se encontraban (poniendo el foco sobre todo en posibles usuarios iOS).
+
+# MockUps
