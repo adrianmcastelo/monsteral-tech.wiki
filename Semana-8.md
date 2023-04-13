@@ -24,4 +24,3 @@ En concreto hemos añadido un buscador cuando estamos en la página principal (h
 
 También en las actividades hijas como puede ser ProductDetail se ha añadido una flecha para atrás para, como comentábamos previamente, que todos los dispositivos puedan volver a la página en la que se encontraban (poniendo el foco sobre todo en posibles usuarios iOS).
 
-# MockUps
