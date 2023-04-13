@@ -6,8 +6,6 @@ Como ya habíamos comentado la semana pasada esta actividad permutaba 4 fragment
 
 ###onSaveInstanceState
 Se han implementado estos métodos para almacenar los datos de los principales productos de cada fragmento para no tener que cargarlos de nuevo cada vez.
-## Login activity
-Se ha añadido un botón de registro pasando asi a tener dos botones, uno para hacer login y otro para registrarse. Con esto se controla el flujo hacia la pantalla de registro ya que antes no estaba implementado.
 
 ## Actividades y fragmentos añadidos
 Anteriormente los filtros se aplicaban en la página principal sobre todos los elementos pero, previendo una alta cantidad de productos en el futuro, decidimos añadir una nueva actividad que cargase ese subconjunto de datos (el referente al filtro seleccionado) y que en este actividad se te muestren 2 fragmentos.
@@ -15,6 +13,9 @@ Anteriormente los filtros se aplicaban en la página principal sobre todos los e
 Fragmento de filtros: como en la pantalla anterior se te mostrarán una serie de filtros más específicos (precios, marcas, modelos...), algunos serán comunes entre los distintos filtros generales otros sin embargo serán específicos de cada caso.
 
 Fragmento de productos específicos: Si en la pantalla anterior mostraremos los productos más populares independientemente de su categoría, en este fragmento de la misma forma mostraremos los productos más relevantes pero solo dentro del subgrupo seleccionado por el usuario.
+
+### Login activity
+Se ha añadido un botón de registro pasando así a tener dos botones, uno para hacer login y otro para registrarse. Con esto se controla el flujo hacia la pantalla de registro ya que antes no estaba implementado.
 
 #ActionBar
 Se ha añadido una actionbar a todas las pantallas (una vez ya has iniciado sesión en la aplicación) puesto que es indispensable para que los principales dispositivos móviles que copan el mercado puedan navegar libremente por nuestra pantalla.
