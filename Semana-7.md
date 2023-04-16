@@ -1,65 +1,33 @@
-# LoginActivity
-Actividad relacionada con el login en la aplicación. Esta compuesta por diferentes campos de texto y un botón. Este botón detectara si tienes o no una cuenta y según esto te llevara a la actividad de registro o a la actividad del menú principal (Activity).
 
-![LoginScreen](https://user-images.githubusercontent.com/36851786/228916067-79f749f9-f256-4462-8aee-6a4d98841f6f.PNG)
+# Diagrama de comunicación entre fragmentos y actividades
 
-El diagrama quedaría asi:
+![Diagrama sin título-Página-2 drawio](https://user-images.githubusercontent.com/43583094/232341255-314e4e53-e201-4179-9077-905c99970c89.png)
 
 
-![Login drawio](https://user-images.githubusercontent.com/36851786/228917170-4e7b72ed-43f1-4716-b7f0-c615882410d1.png)
+Como podemos ver en el esquema tendremos 4 actividad: La de registrarse en la aplicación, la principal (la cual contendrá las principales pantallas de la aplicación), la del detalle de un producto y una que se cargará una vez que se haya seleccionado en el departamento correspondiente sobre el cual quieres realizar una compra. Ahora pasaremos a explicar detalladamente que llamadas hará cada una de estas actividades.
 
 
-# RegisterActivity
-La actividad de registro tendrá los diferentes campos necesarios para crear el usuario, y un botón de registro y otro para cancelar. El primer botón nos llevara a la actividad llamada Activity (Menu principal), y el segundo a la actividad Login_Activity.
+## Login activity
 
-![RegisterScreen](https://user-images.githubusercontent.com/36851786/228917620-458d975b-f78f-4264-aee2-a6541b86920b.PNG)
+Entrada principal a nuestra aplicación, le pediremos al usuario que ponga sus credenciales (en un futuro se añadirá la opción de logearse con google o facebook), en caso de que no tenga una cuenta con la que registrarse podrá crear una nueva cuenta, llamando así a RegisterActivity, tanto como si la crea como no, volveremos a enviar al usuario a la pantalla de login.
 
-El diagrama quedaría asi:
+## Main activity
+Actividad más importante del sistema que dará acceso a las principales funciones de nuestra aplicación. Tendremos un menú (cargado en el xml de la actividad), que nos permitirá rotar entre cuatro fragmentos: HomeFragment, FavFragment, AddFragment, ProfileFragment. Para no cargar una nueva instancia cada vez que se sale de un fragmento y se vuelve a seleccionar el mismo haremos uso del supportFragmentManager para ver que fragmentos están ya creados y no volver a cargarlos otra vez.
 
+### Fav Fragment
+Fragmento en el que listará los objetos favoritos del usuario, este fragmento tiene que estar "atento" a que el usuario le de favorito a un producto para mostrarlo aquí, la única pantalla que le puede pasar esta información será desde la actividad productDetail.
 
-![Register drawio](https://user-images.githubusercontent.com/36851786/228918587-ff9fc4c0-b4e9-4440-bb75-9175e7de8d52.png)
+### AddProduct Fragment
+Este fragmento le permitirá al usuario cargar un producto en la aplicación, una vez añadido este producto tendrá que poder ser visible desde ProductsProfileFragment así como también tiene que quedar registrada la transacción en "TransactionProfileFragment"
 
+### Profile Fragment
+Mostrará la información básica del usuario (Nombre, localización, comprar y ventas) y será la responsable de cargar otros dos fragmentos, ProductsProfileFragment , el cual tendrá que registrar todos los objetos que el usuario posee, esta información puede llegar de addproduct o de ProductDetailActivity; TransactionProfileFragment el cual tiene que registrar las transacciones que realizó este usuario donde tendrá que estar atento a  addproduct o de ProductDetailActivity.
 
-# Activity
-Principal actividad de la aplicación, será la encargada de cargar las principales vistas (fragmentos que después detallaremos) mediante un bottomNavigationView.
+### Home fragment
+Cargará los productos destacados, este fragmento podrá llamar o bien a productDetailActivity, haciendo click sobre un producto, o bien a FiltersActivity, haciendo click sobre algún filtro
 
+## ProductDetail activity
+Cargará toda la información que se posee del producto (incluido las transacciones que ha sufrido hasta el momento en nuestra blockChain). Desde esta pantalla podremos comprar el producto (redirigiremos a la página de donde procede el producto para realizar la venta)y darle a favorito al producto.
 
-![Diagrama sin título drawio](https://user-images.githubusercontent.com/43583094/228878093-cbebf5c6-7b4d-496a-bb51-8b4dbb53d172.png)
-
-En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Profile. Cada uno de estos botones lanzará un proceso que provocará que el Frame_layout se reemplace por el fragmento que más nos interese en cada momento. A continuación pasaremos a explicar cada una de estas pantallas con más detenimiento. Antes de nada conviene decir que al pulsar cada uno de estos botones provocará que el fragmento previo se destruya, “impidiendo” volver al usuario a él.
-
-![Diagrama sin título drawio(4)](https://user-images.githubusercontent.com/43583094/228880331-57c60f17-9c1a-4df6-af81-9a1ebad40506.png)
-
-# Home
-Este fragmento mostrará los productos destacados de la aplicación así como también se ocupará de filtrarlos. En él podemos distinguir tres tipos de componentes distintos.
-
-![Diagrama sin título drawio(1)](https://user-images.githubusercontent.com/43583094/228880499-ebcd9da8-0d40-42aa-9b14-b873181f98e0.png)
-
-**RecicleView**: Encargada de cargar los productos principales.Un puntos a destacar de este componente es que tal como está ahora mismo tendría que cargar todos los productos a la vez, ya que como está envuelto en un NestedScrollView el wrap_content necesita la altura para completar el **recycleview**, cada vez que abramos el fragmento. Esto puede resultar en un mal rendimiento si tenemos muchos productos.
-
-Cada uno de estos productos que cargamos en esta “vista” es clickable. Al pulsar en cualquiera de estos fragmentos nos conducirá a una actividad nueva denominada ProductDetail, la cual, como su propio nombre indica, será la encargada de mostrarnos el detalle del producto seleccionado. Cabe destacar que activity entraria en pausa y se añadiría a la lista back stack.
-
-**Filtros**: Los filtros no son nada más que botones que al pulsarlos se aplica un filtro por categoría a todos los productos.
-
-**SearchView**: Barra de búsqueda, por el momento lo que hace es que al teclear una letra filtrará los productos que se cargan en el recycleView, la clave por la cual filtramos en estos momentos es por el nombre del producto, aunque en un futuro pueda ser interesante ampliar este filtro.
- # Profile
-Fragmento encargado de mostrar información básica del usuario así como de mostrar que transacciones hizo (comprar, vender, devolver …) así como los productos que tiene (productos que haya registrado el manualmente o adquirido a través de la página)
-
-![Diagrama sin título drawio(2)](https://user-images.githubusercontent.com/43583094/228880632-a26a8df9-9956-4ebc-b88e-2600e17f976d.png)
-
-Como podemos ver en las imagenes esta pantalla se divide en tres fragmento, un primer fragmento donde mostramos información relevante del usuario registrado, otra parte donde podemos ver los productos o las transacciones. Pulsar cualquiera de los botones provocará que se cargue cualquiera de los fragmentos correspondientes, en este caso concreto al pulsar products cargaremos el fragmento fragment_profile_products, en su interior vemos, al igual que en la pantalla principal, un recycleView que cargar todos los producto, de igual forma veremos que al pulsar cualquier producto lanzaremos la actividad ProductDetail. Activity mientras tanto quedaría en estado de pausa y sería añadida a la pila “back stack”.
-
-Por otro lado las transacciones son una lista de cardView que lo que tienen son textos con enlaces clickables, de momento solo al pulsar ObjetoX te llevará a la vista detalle siguiendo los pasos descritos anteriormente.
-![Diagrama sin título drawio(3)](https://user-images.githubusercontent.com/43583094/228880699-9372062d-9a74-481f-b8bf-ca510c0dddc6.png)
-
-# Favorites
-
-Fragmento encargado de mostrar una lista con los articulos favoritos del usuario. Muestra información de cada objeto como el nombre del objeto y su propietario. Para la lista usara un recyvleView, el cual esta explicado anteriormente.
-
-![FavoritesScreen](https://user-images.githubusercontent.com/36851786/228933028-80bc1276-b814-47a4-b9bb-7b0198d58dbd.PNG)
-
-El diagrama quedaría de la siguiente forma:
-
-![Favorites drawio](https://user-images.githubusercontent.com/36851786/228935791-e2a8a0f6-4189-4137-91cb-7209d6fd0e72.png)
-
-
+## FiltersActivity
+Página similar al homeFragment, bajo la única salvedad que algunos filtros si son pulsados lanzaran un fragmento para detallar más los mismos.
