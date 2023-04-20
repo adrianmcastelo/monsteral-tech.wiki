@@ -24,7 +24,8 @@ El diagrama quedaría asi:
 Principal actividad de la aplicación, será la encargada de cargar las principales vistas (fragmentos que después detallaremos) mediante un bottomNavigationView.
 
 
-![Diagrama sin título drawio](https://user-images.githubusercontent.com/43583094/228878093-cbebf5c6-7b4d-496a-bb51-8b4dbb53d172.png)
+![Diagrama sin título-Página-3 drawio(1)](https://user-images.githubusercontent.com/43583094/233474512-1395acdf-2101-4d09-93cd-b398fa68bcc8.png)
+
 
 En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Profile. Cada uno de estos botones lanzará un proceso que provocará que el Frame_layout se reemplace por el fragmento que más nos interese en cada momento. A continuación pasaremos a explicar cada una de estas pantallas con más detenimiento. Antes de nada conviene decir que al pulsar cada uno de estos botones provocará que el fragmento previo se destruya, “impidiendo” volver al usuario a él.
 
@@ -32,8 +33,6 @@ En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Pr
 
 # Home
 Este fragmento mostrará los productos destacados de la aplicación así como también se ocupará de filtrarlos. En él podemos distinguir tres tipos de componentes distintos.
-
-![Diagrama sin título drawio(1)](https://user-images.githubusercontent.com/43583094/228880499-ebcd9da8-0d40-42aa-9b14-b873181f98e0.png)
 
 **RecicleView**: Encargada de cargar los productos principales.Un puntos a destacar de este componente es que tal como está ahora mismo tendría que cargar todos los productos a la vez, ya que como está envuelto en un NestedScrollView el wrap_content necesita la altura para completar el **recycleview**, cada vez que abramos el fragmento. Esto puede resultar en un mal rendimiento si tenemos muchos productos.
 
