@@ -1,11 +1,12 @@
 
 # Diagrama de comunicación entre fragmentos y actividades
 
-![Diagrama sin título-Página-2 drawio(4)](https://user-images.githubusercontent.com/43583094/233472634-e7f992a3-e5ab-46c6-a103-ea5f83eba35a.png)
+![Diagrama sin título-Página-2 drawio(5)](https://user-images.githubusercontent.com/43583094/233473158-0b521ea4-d403-4b6a-9460-97406d905264.png)
 
 Como podemos ver en el esquema tendremos 4 actividad: La de registrarse en la aplicación, la principal (la cual contendrá las principales pantallas de la aplicación), la del detalle de un producto y una que se cargará una vez que se haya seleccionado en el departamento correspondiente sobre el cual quieres realizar una compra. Ahora pasaremos a explicar detalladamente que llamadas hará cada una de estas actividades.
 
-
+## ActionBar activity
+Cabecera que aparecerá en la mayoría de las actividades, tendrá ciertas variaciones entre pantallas (en alguna mostrará un searchView y una flecha para atrás, en alguno sola la flecha,...).
 ## Login activity
 
 Entrada principal a nuestra aplicación, le pediremos al usuario que ponga sus credenciales (tendrá la opción de logearse con google o facebook), en caso de que no tenga una cuenta con la que registrarse podrá crear una nueva cuenta, llamando así a RegisterActivity, tanto como si la crea como no, volveremos a enviar al usuario a la pantalla de login.
