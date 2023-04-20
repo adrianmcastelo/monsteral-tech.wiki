@@ -1,14 +1,15 @@
 
 # Diagrama de comunicación entre fragmentos y actividades
 
-![Diagrama sin título-Página-2 drawio(1)](https://user-images.githubusercontent.com/43583094/233470576-29d9f3dd-0b88-4e90-a032-effaf5a48bde.png)
+![Diagrama sin título-Página-2 drawio(3)](https://user-images.githubusercontent.com/43583094/233471283-ef04afa8-0d91-4f87-8bdb-c7eecde8aad5.png)
+
 
 Como podemos ver en el esquema tendremos 4 actividad: La de registrarse en la aplicación, la principal (la cual contendrá las principales pantallas de la aplicación), la del detalle de un producto y una que se cargará una vez que se haya seleccionado en el departamento correspondiente sobre el cual quieres realizar una compra. Ahora pasaremos a explicar detalladamente que llamadas hará cada una de estas actividades.
 
 
 ## Login activity
 
-Entrada principal a nuestra aplicación, le pediremos al usuario que ponga sus credenciales (en un futuro se añadirá la opción de logearse con google o facebook), en caso de que no tenga una cuenta con la que registrarse podrá crear una nueva cuenta, llamando así a RegisterActivity, tanto como si la crea como no, volveremos a enviar al usuario a la pantalla de login.
+Entrada principal a nuestra aplicación, le pediremos al usuario que ponga sus credenciales (tendrá la opción de logearse con google o facebook), en caso de que no tenga una cuenta con la que registrarse podrá crear una nueva cuenta, llamando así a RegisterActivity, tanto como si la crea como no, volveremos a enviar al usuario a la pantalla de login.
 
 ## Main activity
 Actividad más importante del sistema que dará acceso a las principales funciones de nuestra aplicación. Tendremos un menú (cargado en el xml de la actividad), que nos permitirá rotar entre cuatro fragmentos: HomeFragment, FavFragment, AddFragment, ProfileFragment. Para no cargar una nueva instancia cada vez que se sale de un fragmento y se vuelve a seleccionar el mismo haremos uso del supportFragmentManager para ver que fragmentos están ya creados y no volver a cargarlos otra vez.
@@ -20,7 +21,7 @@ Fragmento en el que listará los objetos favoritos del usuario, este fragmento t
 Este fragmento le permitirá al usuario cargar un producto en la aplicación, una vez añadido este producto tendrá que poder ser visible desde ProductsProfileFragment así como también tiene que quedar registrada la transacción en "TransactionProfileFragment"
 
 ### Profile Fragment
-Mostrará la información básica del usuario (Nombre, localización, comprar y ventas) y será la responsable de cargar otros dos fragmentos, ProductsProfileFragment , el cual tendrá que registrar todos los objetos que el usuario posee, esta información puede llegar de addproduct o de ProductDetailActivity; TransactionProfileFragment el cual tiene que registrar las transacciones que realizó este usuario donde tendrá que estar atento a  addproduct o de ProductDetailActivity.
+Mostrará la información básica del usuario (Nombre, localización, comprar y ventas) y será la responsable de cargar otros dos fragmentos, ProductsProfileFragment , el cual tendrá que registrar todos los objetos que el usuario posee, esta información puede llegar de addproduct o de ProductDetailActivity; TransactionProfileFragment el cual tiene que registrar las transacciones que realizó este usuario donde tendrá que estar atento a  addproduct o de ProductDetailActivity. También te redirigirá a una actividad DetailProfile el cual mostraremos información adicional y métodos de des-loguearse
 
 ### Home fragment
 Cargará los productos destacados, este fragmento podrá llamar o bien a productDetailActivity, haciendo click sobre un producto, o bien a FiltersActivity, haciendo click sobre algún filtro
@@ -28,5 +29,5 @@ Cargará los productos destacados, este fragmento podrá llamar o bien a product
 ## ProductDetail activity
 Cargará toda la información que se posee del producto (incluido las transacciones que ha sufrido hasta el momento en nuestra blockChain). Desde esta pantalla podremos comprar el producto (redirigiremos a la página de donde procede el producto para realizar la venta)y darle a favorito al producto.
 
-## FiltersActivity
-Página similar al homeFragment, bajo la única salvedad que algunos filtros si son pulsados lanzaran un fragmento para detallar más los mismos.
+## ShowXXXActivity
+Página similar al homeFragment, esta actividad cargará una actividad filtros (esta actividad dependerá del departamento escogido en homeFragment), En esta segunda actividad el usuario configurará unos filtros que se le pasarán de vuelta a la ShowXXXActivity .
