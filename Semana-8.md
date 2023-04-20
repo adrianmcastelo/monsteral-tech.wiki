@@ -20,7 +20,7 @@ El diagrama quedaría asi:
 ![Register drawio](https://user-images.githubusercontent.com/36851786/228918587-ff9fc4c0-b4e9-4440-bb75-9175e7de8d52.png)
 
 
-# Activity
+# Main Activity
 Principal actividad de la aplicación, será la encargada de cargar las principales vistas (fragmentos que después detallaremos) mediante un bottomNavigationView.
 
 
@@ -32,6 +32,9 @@ En este componente podemos distinguir 4 botones: Home, Favorites, AddProduct, Pr
 
 ![Diagrama sin título drawio(4)](https://user-images.githubusercontent.com/43583094/228880331-57c60f17-9c1a-4df6-af81-9a1ebad40506.png)
 
+# ToolBarActivity
+La mayoría de las pantallas extenderá de esta actividad y nos ahorra ciertas cuestiones como el evitar que cada pantalla en la que queremos un botón para atrás implemente su propio método para volver atrás. Esta pantalla carga un  fragmento de un searchView que aplicará la búsqueda de elementos en la actividad que nos encontremos
+
 # Home
 Este fragmento mostrará los productos destacados de la aplicación así como también se ocupará de filtrarlos. En él podemos distinguir tres tipos de componentes distintos.
 
@@ -42,6 +45,9 @@ Cada uno de estos productos que cargamos en esta “vista” es clickable. Al pu
 **Filtros**: Los filtros no son nada más que botones que al pulsarlos se aplica un filtro por categoría a todos los productos.
 
 **SearchView**: Barra de búsqueda, por el momento lo que hace es que al teclear una letra filtrará los productos que se cargan en el recycleView, la clave por la cual filtramos en estos momentos es por el nombre del producto, aunque en un futuro pueda ser interesante ampliar este filtro.
+
+# ShowXXXActivity
+Es una actividad que cargará los productos del departamento seleccionado en la pantalla de home, su funcionamiento sería el mismo que el de este fragmento, bajo la salvedad de que solo tendremos un único filtro que, al pulsarlo, nos llevará a una nueva actividad. Esta actividad sería XXXFilter y tendremos distintos filtros dependiendo del departamento. Para salir de esta pantalla tienes dos formas, volviendo para atrás o dandole al botón de aplicar filtro. Al darle al botón de quitaremos de la backStack el ShowXXXActivity anterior y cargaremos uno nuevo pasandole los filtros que el usuario haya seleccionado
  # Profile
 Fragmento encargado de mostrar información básica del usuario así como de mostrar que transacciones hizo (comprar, vender, devolver …) así como los productos que tiene (productos que haya registrado el manualmente o adquirido a través de la página)
 
