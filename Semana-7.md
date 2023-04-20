@@ -1,8 +1,7 @@
 
 # Diagrama de comunicación entre fragmentos y actividades
 
-![Diagrama sin título-Página-2 drawio](https://user-images.githubusercontent.com/43583094/232341255-314e4e53-e201-4179-9077-905c99970c89.png)
-
+![Diagrama sin título-Página-2 drawio(1)](https://user-images.githubusercontent.com/43583094/233470576-29d9f3dd-0b88-4e90-a032-effaf5a48bde.png)
 
 Como podemos ver en el esquema tendremos 4 actividad: La de registrarse en la aplicación, la principal (la cual contendrá las principales pantallas de la aplicación), la del detalle de un producto y una que se cargará una vez que se haya seleccionado en el departamento correspondiente sobre el cual quieres realizar una compra. Ahora pasaremos a explicar detalladamente que llamadas hará cada una de estas actividades.
 
